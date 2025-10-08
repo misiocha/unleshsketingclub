@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Unleash Skating Club</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #87ceeb;
+      --primary-dark: #5fa8d3;
+      --secondary: #ff6b6b;
+      --accent: #9b59b6;
+      --dark: #121212;
+      --darker: #0a0a0a;
+      --light: #f8f9fa;
+      --gray: #2d2d2d;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --glow: 0 0 15px rgba(135, 206, 235, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--darker);
+      color: var(--light);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    header {
+      background: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 5%;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--light);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wheel-spin {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top: 3px solid var(--primary);
+      border-right: 3px solid var(--accent);
+      animation: spin 3s linear infinite;
+    }
+
+    .logo span {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      white-space: nowrap;
+      animation: gradientMove 6s infinite linear;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--light);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .cta-btn {
+      background: var(--primary);
+      color: var(--dark);
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cta-btn:hover {
+      background: var(--light);
+      transform: translateY(-3px);
+      box-shadow: var(--glow);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--light);
+      transition: var(--transition);
+    }
+
+    /* Hero Section */
+    .gallery-hero {
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+      z-index: -2;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("https://media.istockphoto.com/id/2215414396/photo/boy-with-a-yellow-cap-riding-on-a-longboard-with-his-dog.webp?a=1&b=1&s=612x612&w=0&k=20&c=YOTWDXwj6Ttah7kgByz6COGIFtDd0LYz-FEtWcEN-Yc=") no-repeat center center/cover;
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .float-element {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: rgba(135, 206, 235, 0.1);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--primary);
+      font-size: 1.2rem;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .el-1 { top: 20%; left: 10%; animation-delay: 0s; }
+    .el-2 { top: 60%; left: 85%; animation-delay: 1s; }
+    .el-3 { top: 80%; left: 15%; animation-delay: 2s; }
+    .el-4 { top: 30%; left: 80%; animation-delay: 3s; }
+
+    .gallery-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gallery-hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+    }
+
+    /* Gallery Controls */
+    .gallery-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem 5%;
+      background: var(--dark);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--gray);
+      color: var(--light);
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 300px;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.5rem;
+      background: var(--gray);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      color: var(--light);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Gallery Grid */
+    .gallery-container {
+      padding: 2rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--glow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .item-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+      color: white;
+      transform: translateY(100%);
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover .item-overlay {
+      transform: translateY(0);
+    }
+
+    .item-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-category {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      text-align: center;
+      color: white;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lightbox-close:hover {
+      color: var(--primary);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lightbox-nav:hover {
+      background: var(--primary);
+      color: var(--dark);
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      padding: 3rem 5% 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto 3rem;
+    }
+
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--primary);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .footer-logo .logo-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .footer-logo .small .wheel-spin {
+      width: 30px;
+      height: 30px;
+    }
+
+    .footer-section p {
+      margin-bottom: 1.5rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-section ul li a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-section ul li a:hover {
+      color: var(--primary);
+      padding-left: 5px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .socials a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gray);
+      color: var(--light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .socials a:hover {
+      background: var(--primary);
+      color: var(--dark);
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--gray);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Animations */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    /* Scroll Animation */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .scroll-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .gallery-hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--dark);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: var(--transition);
+        z-index: 1000;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+      }
+      
+      .nav-links.active {
+        right: 0;
+      }
+      
+      .hamburger {
+        display: flex;
+        z-index: 1001;
+      }
+      
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+      
+      .gallery-hero h1 {
+        font-size: 2.3rem;
+      }
+      
+      .gallery-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .search-box {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .gallery-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <div class="wheel-spin"></div>
+        </div>
+        <span>Unleash Skating Club</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="about.html" class="nav-link"><i class="fa fa-users"></i> About</a></li>
+          <li><a href="events.html" class="nav-link"><i class="fa fa-calendar"></i> Events</a></li>
+          <li><a href="gallery.html" class="nav-link active"><i class="fa fa-image"></i> Gallery</a></li>
+          <li><a href="join.html" class="nav-link"><i class="fa fa-user-plus"></i> Join Us</a></li>
+          <li><a href="contact.html" class="nav-link"><i class="fa fa-envelope"></i> Contact</a></li>
+          <li><a href="admin.html" class="nav-link"><i class="fa fa-lock"></i> Admin</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+      <a href="https://wa.me/254745217167" target="_blank" class="cta-btn">
+        <i class="fab fa-whatsapp"></i> WhatsApp Us
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="gallery-hero scroll-animate">
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+    <div class="floating-elements">
+      <div class="float-element el-1"><i class="fas fa-camera"></i></div>
+      <div class="float-element el-2"><i class="fas fa-image"></i></div>
+      <div class="float-element el-3"><i class="fas fa-film"></i></div>
+      <div class="float-element el-4"><i class="fas fa-heart"></i></div>
+    </div>
+    <h1>Our Gallery</h1>
+    <p>Capturing the thrill, speed, and beauty of skating moments</p>
+  </section>
+
+  <!-- Gallery Controls -->
+  <div class="gallery-controls scroll-animate">
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">
+        <i class="fas fa-th"></i> All
+      </button>
+      <button class="filter-btn" data-filter="events">
+        <i class="fas fa-calendar-alt"></i> Events
+      </button>
+      <button class="filter-btn" data-filter="training">
+        <i class="fas fa-dumbbell"></i> Training
+      </button>
+      <button class="filter-btn" data-filter="competitions">
+        <i class="fas fa-trophy"></i> Competitions
+      </button>
+      <button class="filter-btn" data-filter="members">
+        <i class="fas fa-users"></i> Members
+      </button>
+    </div>
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="search-input" placeholder="Search images...">
+    </div>
+  </div>
+
+  <!-- Gallery Grid -->
+  <div class="gallery-container">
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Gallery items will be dynamically inserted here -->
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">
+      <i class="fas fa-times"></i>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <div class="logo-icon small">
+            <div class="wheel-spin"></div>
+          </div>
+          <span>Unleash Skating Club</span>
+        </div>
+        <p>Where passion meets performance on wheels!</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/254745217167" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Info</h3>
+        <ul>
+          <li><i class="fa fa-phone"></i> +254 745 217 167</li>
+          <li><i class="fa fa-envelope"></i> info@unleashskating.com</li>
+          <li><i class="fa fa-map-marker-alt"></i> Nairobi, Kenya</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Unleash Skating Club. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Image data
+    const galleryImages = [
+      // Local images
+      { src: "images/wepu1.jpg", category: "events", title: "Friday Night Skate" },
+      { src: "images/wepu2.jpg", category: "training", title: "Beginner Training" },
+      { src: "images/wepu3.jpg", category: "competitions", title: "Regional Championship" },
+      { src: "images/wepu4.jpg", category: "members", title: "Club Members" },
+      { src: "images/wepu5.jpg", category: "events", title: "Community Event" },
+      { src: "images/wepu6.jpg", category: "training", title: "Advanced Techniques" },
+      { src: "images/wepu7.jpg", category: "competitions", title: "Speed Challenge" },
+      { src: "images/wepu9.jpg", category: "members", title: "Skating Team" },
+      { src: "images/wepu10.jpg", category: "events", title: "Skate Park Opening" },
+      { src: "images/wepu11.jpg", category: "training", title: "Balance Training" },
+      { src: "images/wepu12.jpg", category: "competitions", title: "Trick Competition" },
+      { src: "images/wepu13.jpg", category: "members", title: "New Members" },
+      { src: "images/wepu14.jpg", category: "events", title: "Annual Gathering" },
+      
+      // Unsplash images
+      { src: "https://plus.unsplash.com/premium_photo-1737995711583-11950dcf04f7?w=500&auto=format&fit=crop&q=60", category: "events", title: "Urban Skating" },
+      { src: "https://images.unsplash.com/photo-1622640338505-2ad7465bda17?w=500&auto=format&fit=crop&q=60", category: "training", title: "Group Training" },
+      { src: "https://images.unsplash.com/photo-1660561741178-c6c2fb87052f?w=500&auto=format&fit=crop&q=60", category: "competitions", title: "Freestyle Competition" },
+      { src: "https://images.unsplash.com/photo-1571032800240-1cc2e680b00c?w=500&auto=format&fit=crop&q=60", category: "members", title: "Club Friends" },
+      { src: "https://images.unsplash.com/photo-1609215787811-5b7f079153dc?w=500&auto=format&fit=crop&q=60", category: "events", title: "Night Event" },
+      { src: "https://images.unsplash.com/photo-1690490403731-6d9ac04ca3c1?w=500&auto=format&fit=crop&q=60", category: "training", title: "Skill Development" }
+    ];
+
+    // DOM Elements
+    const galleryGrid = document.getElementById('gallery-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('search-input');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    // Current state
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let currentImages = [];
+    let currentLightboxIndex = 0;
+
+    // Initialize gallery
+    function initGallery() {
+      // Shuffle images
+      shuffleArray(galleryImages);
+      
+      // Render gallery
+      renderGallery();
+      
+      // Set up event listeners
+      setupEventListeners();
+      
+      // Initialize scroll animations
+      initScrollAnimations();
+    }
+
+    // Shuffle array
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+
+    // Render gallery based on current filter and search
+    function renderGallery() {
+      // Clear gallery
+      galleryGrid.innerHTML = '';
+      
+      // Filter images
+      const filteredImages = galleryImages.filter(image => {
+        const matchesFilter = currentFilter === 'all' || image.category === currentFilter;
+        const matchesSearch = image.title.toLowerCase().includes(currentSearch.toLowerCase());
+        return matchesFilter && matchesSearch;
+      });
+      
+      // Update current images for lightbox
+      currentImages = filteredImages;
+      
+      // Create gallery items
+      filteredImages.forEach((image, index) => {
+        const galleryItem = document.createElement('div');
+        galleryItem.className = 'gallery-item scroll-animate';
+        galleryItem.setAttribute('data-category', image.category);
+        galleryItem.setAttribute('data-index', index);
+        
+        galleryItem.innerHTML = `
+          <img src="${image.src}" alt="${image.title}">
+          <div class="item-overlay">
+            <div class="item-title">${image.title}</div>
+            <span class="item-category">${image.category}</span>
+          </div>
+        `;
+        
+        galleryGrid.appendChild(galleryItem);
+        
+        // Add click event to open lightbox
+        galleryItem.addEventListener('click', () => openLightbox(index));
+      });
+      
+      // Trigger scroll animations for new items
+      setTimeout(() => {
+        const elements = document.querySelectorAll('.scroll-animate');
+        elements.forEach(el => {
+          if (isElementInViewport(el)) {
+            el.classList.add('visible');
+          }
+        });
+      }, 100);
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      // Filter buttons
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Update active button
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          
+          // Update filter and re-render
+          currentFilter = button.getAttribute('data-filter');
+          renderGallery();
+        });
+      });
+      
+      // Search input
+      searchInput.addEventListener('input', () => {
+        currentSearch = searchInput.value;
+        renderGallery();
+      });
+      
+      // Lightbox controls
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', showPrevImage);
+      lightboxNext.addEventListener('click', showNextImage);
+      
+      // Close lightbox on background click
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+      
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('active')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') showPrevImage();
+          if (e.key === 'ArrowRight') showNextImage();
+        }
+      });
+      
+      // Mobile menu
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+    }
+
+    // Open lightbox
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightbox();
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close lightbox
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Show previous image in lightbox
+    function showPrevImage() {
+      currentLightboxIndex = (currentLightboxIndex - 1 + currentImages.length) % currentImages.length;
+      updateLightbox();
+    }
+
+    // Show next image in lightbox
+    function showNextImage() {
+      currentLightboxIndex = (currentLightboxIndex + 1) % currentImages.length;
+      updateLightbox();
+    }
+
+    // Update lightbox content
+    function updateLightbox() {
+      const image = currentImages[currentLightboxIndex];
+      lightboxImg.src = image.src;
+      lightboxCaption.textContent = image.title;
+    }
+
+    // Check if element is in viewport
+    function isElementInViewport(el) {
+      const rect = el.getBoundingClientRect();
+      return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+      );
+    }
+
+    // Initialize scroll animations
+    function initScrollAnimations() {
+      const elements = document.querySelectorAll('.scroll-animate');
+      
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      elements.forEach(el => observer.observe(el));
+    }
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', initGallery);
+  </script>
+</body>
+</html>

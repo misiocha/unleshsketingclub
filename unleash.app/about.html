@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Unleash Skating Club</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #87ceeb;
+      --primary-dark: #5fa8d3;
+      --secondary: #ff6b6b;
+      --accent: #9b59b6;
+      --dark: #121212;
+      --darker: #0a0a0a;
+      --light: #f8f9fa;
+      --gray: #2d2d2d;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --glow: 0 0 15px rgba(135, 206, 235, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--darker);
+      color: var(--light);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    header {
+      background: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 5%;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--light);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 12px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wheel-spin {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top: 3px solid var(--primary);
+      border-right: 3px solid var(--accent);
+      animation: spin 3s linear infinite;
+    }
+
+    .logo span {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      white-space: nowrap;
+      animation: gradientMove 6s infinite linear;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--light);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .cta-btn {
+      background: var(--primary);
+      color: var(--dark);
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cta-btn:hover {
+      background: var(--light);
+      transform: translateY(-3px);
+      box-shadow: var(--glow);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--light);
+      transition: var(--transition);
+    }
+
+    /* Hero Section */
+    .about-hero {
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+      z-index: -2;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("https://images.unsplash.com/photo-1609773335024-be4301497ea9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHJvbGxlciUyMHNrYXRpbmd8ZW58MHx8MHx8fDA%3D") no-repeat center center/cover;
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .float-element {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: rgba(135, 206, 235, 0.1);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--primary);
+      font-size: 1.2rem;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .el-1 { top: 20%; left: 10%; animation-delay: 0s; }
+    .el-2 { top: 60%; left: 85%; animation-delay: 1s; }
+    .el-3 { top: 80%; left: 15%; animation-delay: 2s; }
+    .el-4 { top: 30%; left: 80%; animation-delay: 3s; }
+
+    .about-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .about-hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .scroll-line {
+      width: 2px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.5);
+      margin-bottom: 10px;
+      animation: scrollLine 2s infinite;
+    }
+
+    /* Sections Common Styles */
+    section {
+      padding: 5rem 5%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Story Section */
+    .story-section {
+      background: var(--dark);
+    }
+
+    .story-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .story-content h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .story-content p {
+      margin-bottom: 1.5rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .story-visual {
+      position: relative;
+    }
+
+    .story-image {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      background: var(--gray);
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      max-width: 250px;
+    }
+
+    .floating-card i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Values Section */
+    .values-section {
+      background: var(--darker);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .value-card {
+      background: var(--gray);
+      padding: 2.5rem 2rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: -1;
+    }
+
+    .value-card:hover::before {
+      opacity: 1;
+    }
+
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+
+    .value-card:hover .value-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .value-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(135, 206, 235, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 1.5rem;
+      color: var(--primary);
+      font-size: 1.8rem;
+      transition: var(--transition);
+    }
+
+    .value-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .value-card p {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Team Section */
+    .team-section {
+      background: var(--dark);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      background: var(--gray);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--glow);
+    }
+
+    .team-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .team-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .team-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-role {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .team-bio {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .team-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .team-social a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: var(--darker);
+      color: var(--light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .team-social a:hover {
+      background: var(--primary);
+      color: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: var(--dark);
+      text-align: center;
+    }
+
+    .cta-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .cta-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      background: var(--dark);
+      color: var(--light);
+      padding: 0.9rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: var(--darker);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--dark);
+      padding: 0.9rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--dark);
+    }
+
+    .secondary-btn:hover {
+      background: var(--dark);
+      color: var(--light);
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--darker);
+      padding: 3rem 5% 2rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      max-width: 1400px;
+      margin: 0 auto 3rem;
+    }
+
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--primary);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .footer-logo .logo-icon {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .footer-logo .small .wheel-spin {
+      width: 30px;
+      height: 30px;
+    }
+
+    .footer-section p {
+      margin-bottom: 1.5rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-section ul li a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-section ul li a:hover {
+      color: var(--primary);
+      padding-left: 5px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .socials a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gray);
+      color: var(--light);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .socials a:hover {
+      background: var(--primary);
+      color: var(--dark);
+      transform: translateY(-5px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--gray);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Animations */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    @keyframes scrollLine {
+      0% { height: 0; opacity: 0; }
+      50% { height: 40px; opacity: 1; }
+      100% { height: 0; opacity: 0; }
+    }
+
+    /* Scroll Animation */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .scroll-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .story-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      
+      .about-hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--dark);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: var(--transition);
+        z-index: 1000;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+      }
+      
+      .nav-links.active {
+        right: 0;
+      }
+      
+      .hamburger {
+        display: flex;
+        z-index: 1001;
+      }
+      
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+      }
+      
+      .about-hero h1 {
+        font-size: 2.3rem;
+      }
+      
+      .story-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-buttons a {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      section {
+        padding: 3rem 5%;
+      }
+      
+      .about-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .story-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <div class="wheel-spin"></div>
+        </div>
+        <span>Unleash Skating Club</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="about.html" class="nav-link active"><i class="fa fa-users"></i> About</a></li>
+          <li><a href="events.html" class="nav-link"><i class="fa fa-calendar"></i> Events</a></li>
+          <li><a href="gallery.html" class="nav-link"><i class="fa fa-image"></i> Gallery</a></li>
+          <li><a href="join.html" class="nav-link"><i class="fa fa-user-plus"></i> Join Us</a></li>
+          <li><a href="contact.html" class="nav-link"><i class="fa fa-envelope"></i> Contact</a></li>
+          <li><a href="admin.html" class="nav-link"><i class="fa fa-lock"></i> Admin</a></li>
+        </ul>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+      <a href="https://wa.me/254745217167" target="_blank" class="cta-btn">
+        <i class="fab fa-whatsapp"></i> WhatsApp Us
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="about-hero scroll-animate">
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+    <div class="floating-elements">
+      <div class="float-element el-1"><i class="fas fa-history"></i></div>
+      <div class="float-element el-2"><i class="fas fa-heart"></i></div>
+      <div class="float-element el-3"><i class="fas fa-trophy"></i></div>
+      <div class="float-element el-4"><i class="fas fa-users"></i></div>
+    </div>
+    <h1>Our Story</h1>
+    <p>From humble beginnings to becoming Nairobi's premier skating community</p>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story-section scroll-animate">
+    <div class="story-container">
+      <div class="story-content">
+        <h3>How We Started</h3>
+        <p>Founded in 2018, Unleash Skating Club began as a small group of friends who shared a passion for skating. What started as weekend meetups at local parks quickly grew into a vibrant community of skating enthusiasts.</p>
+        <p>Our mission has always been to create a safe, inclusive space where skaters of all levels can learn, grow, and express themselves through the art of skating.</p>
+        <p>Today, we're proud to be Nairobi's largest skating community with over 500 active members and counting!</p>
+        
+        <div class="story-stats">
+          <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Active Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Events Yearly</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Years Strong</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-visual">
+        <img src="images/wepu1.jpg" alt="Our Story" class="story-image">
+        <div class="floating-card scroll-animate">
+          <i class="fas fa-award"></i>
+          <h4>Community Award 2023</h4>
+          <p>Recognized for outstanding community impact</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section scroll-animate">
+    <div class="section-header">
+      <h2>Our Values</h2>
+      <p>The principles that guide everything we do</p>
+    </div>
+    
+    <div class="values-grid">
+      <div class="value-card scroll-animate">
+        <div class="value-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h3>Community First</h3>
+        <p>We believe in building strong connections and supporting each other both on and off the wheels.</p>
+      </div>
+      <div class="value-card scroll-animate">
+        <div class="value-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <h3>Passion Driven</h3>
+        <p>Our love for skating fuels everything we do, from casual meetups to competitive events.</p>
+      </div>
+      <div class="value-card scroll-animate">
+        <div class="value-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Safety & Inclusion</h3>
+        <p>We prioritize safety and welcome skaters of all ages, backgrounds, and skill levels.</p>
+      </div>
+      <div class="value-card scroll-animate">
+        <div class="value-icon">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <h3>Continuous Growth</h3>
+        <p>We're committed to helping every member improve their skills and reach new heights.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section scroll-animate">
+    <div class="section-header">
+      <h2>Meet Our Team</h2>
+      <p>The passionate individuals who make it all happen</p>
+    </div>
+    
+    <div class="team-grid">
+      <div class="team-card scroll-animate">
+        <img src="images/wepu1.jpg" alt="deco" class="team-image">
+        <div class="team-info">
+          <h3 class="team-name">deco</h3>
+          <div class="team-role">Founder & Head Coach</div>
+          <p class="team-bio">Professional skater with 10+ years experience. Passionate about community building and skill development.</p>
+          <div class="team-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="team-card scroll-animate">
+        <img src="images/wepu4.jpg" alt="Maria Garcia" class="team-image">
+        <div class="team-info">
+          <h3 class="team-name">Maria Garcia</h3>
+          <div class="team-role">Events Coordinator</div>
+          <p class="team-bio">Organizes our amazing events and ensures every gathering is memorable and fun for all members.</p>
+          <div class="team-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="team-card scroll-animate">
+        <img src="images/wepu2.jpg" alt="Darick" class="team-image">
+        <div class="team-info">
+          <h3 class="team-name">Darick</h3>
+          <div class="team-role">Training Specialist</div>
+          <p class="team-bio">Focuses on beginner development and advanced technique training for competitive skaters.</p>
+          <div class="team-social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section scroll-animate">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Ready to Join Our Community?</h2>
+        <p>Become part of Nairobi's most vibrant skating family and start your skating journey today!</p>
+        <div class="cta-buttons">
+          <a href="join.html" class="primary-btn">
+            <i class="fa fa-user-plus"></i> Become a Member
+          </a>
+          <a href="events.html" class="secondary-btn">
+            <i class="fa fa-calendar"></i> View Events
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <div class="logo-icon small">
+            <div class="wheel-spin"></div>
+          </div>
+          <span>Unleash Skating Club</span>
+        </div>
+        <p>Where passion meets performance on wheels!</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/254745217167" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Info</h3>
+        <ul>
+          <li><i class="fa fa-phone"></i> +254 745 217 167</li>
+          <li><i class="fa fa-envelope"></i> info@unleashskating.com</li>
+          <li><i class="fa fa-map-marker-alt"></i> Nairobi, Kenya</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Unleash Skating Club. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = document.querySelectorAll('.scroll-animate');
+      
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      elements.forEach(el => observer.observe(el));
+
+      // Mobile menu toggle
+      const hamburger = document.querySelector('.hamburger');
+      const navLinks = document.querySelector('.nav-links');
+      
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
